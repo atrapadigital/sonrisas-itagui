@@ -1,0 +1,159 @@
+---
+const benefits = [
+	{
+		icon: '🦷',
+		title: 'Odontólogos especialistas',
+		text: 'Equipo con posgrados en ortodoncia, rehabilitación oral e implantología, no solo odontología general.',
+	},
+	{
+		icon: '⚡',
+		title: 'Atención el mismo día',
+		text: 'Urgencias, dolor dental y citas de valoración con disponibilidad en menos de 24 horas.',
+	},
+	{
+		icon: '💳',
+		title: 'Financiación hasta 12 cuotas',
+		text: 'Planes de pago sin intereses para que tu tratamiento no espere por tu presupuesto.',
+	},
+	{
+		icon: '🔬',
+		title: 'Tecnología de diagnóstico',
+		text: 'Radiografía digital de baja radiación y escáner intraoral para diagnósticos precisos.',
+	},
+	{
+		icon: '📍',
+		title: 'A minutos del centro de Itagüí',
+		text: 'Ubicados cerca a la Estación Itagüí, con parqueadero y fácil acceso en transporte público.',
+	},
+	{
+		icon: '🛡️',
+		title: 'Bioseguridad certificada',
+		text: 'Protocolos de esterilización auditados y materiales de alta calidad en cada procedimiento.',
+	},
+]
+---
+
+<section class="benefits" id="nosotros">
+	<div class="benefits-inner">
+		<div class="section-head reveal">
+			<span class="eyebrow">Por qué elegirnos</span>
+			<h2>Cuidado dental que Itagüí ya recomienda</h2>
+			<p>
+				Combinamos tecnología, especialistas certificados y planes de pago flexibles para
+				que cuidar tu sonrisa nunca sea una barrera.
+			</p>
+		</div>
+
+		<div class="benefits-grid">
+			{
+				benefits.map((b) => (
+					<div class="benefit-card reveal">
+						<div class="benefit-icon">{b.icon}</div>
+						<h3>{b.title}</h3>
+						<p>{b.text}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.benefits {
+		padding: 96px 24px;
+	}
+
+	.benefits-inner {
+		max-width: 1160px;
+		margin: 0 auto;
+	}
+
+	.section-head {
+		max-width: 640px;
+		margin-bottom: 56px;
+	}
+
+	.eyebrow {
+		display: inline-block;
+		font-weight: 700;
+		font-size: 0.78rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-emerald);
+		margin-bottom: 14px;
+	}
+
+	.section-head h2 {
+		font-size: clamp(1.8rem, 3vw, 2.5rem);
+		color: var(--color-teal);
+		margin-bottom: 16px;
+	}
+
+	.section-head p {
+		font-size: 1.05rem;
+		color: rgba(11, 37, 64, 0.7);
+		line-height: 1.6;
+	}
+
+	.benefits-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+	}
+
+	.benefit-card {
+		background: white;
+		border-radius: 20px;
+		padding: 30px 26px;
+		border: 1px solid rgba(13, 59, 102, 0.08);
+		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.benefit-card:hover {
+		transform: translateY(-6px);
+		box-shadow: 0 22px 38px -18px rgba(13, 59, 102, 0.32);
+	}
+
+	.benefit-card:hover .benefit-icon {
+		transform: scale(1.08) rotate(-4deg);
+	}
+
+	.benefit-icon {
+		font-size: 1.8rem;
+		width: 54px;
+		height: 54px;
+		border-radius: 14px;
+		background: var(--color-cream-2);
+		display: grid;
+		place-items: center;
+		margin-bottom: 18px;
+		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.benefit-card h3 {
+		font-size: 1.15rem;
+		color: var(--color-teal);
+		margin-bottom: 10px;
+	}
+
+	.benefit-card p {
+		font-size: 0.92rem;
+		line-height: 1.55;
+		color: rgba(11, 37, 64, 0.68);
+	}
+
+	@media (max-width: 900px) {
+		.benefits-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.benefits {
+			padding: 64px 20px;
+		}
+		.benefits-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

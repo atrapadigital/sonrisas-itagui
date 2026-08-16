@@ -1,0 +1,193 @@
+---
+const services = [
+	{ name: 'Odontología general', desc: 'Limpieza, resinas y control preventivo.', price: 'Desde $80.000' },
+	{ name: 'Blanqueamiento dental', desc: 'Resultados visibles desde la primera sesión.', price: 'Desde $350.000' },
+	{ name: 'Ortodoncia', desc: 'Brackets metálicos, estéticos e invisibles.', price: 'Desde $180.000/mes' },
+	{ name: 'Implantes dentales', desc: 'Reemplazo permanente con garantía.', price: 'Desde $1.800.000' },
+	{ name: 'Endodoncia', desc: 'Tratamiento de conducto sin dolor.', price: 'Desde $280.000' },
+	{ name: 'Odontopediatría', desc: 'Atención especializada para niños.', price: 'Desde $70.000' },
+]
+
+import { getCalendlyUrl } from '../lib/calendly';
+
+const calendlyUrl = getCalendlyUrl();
+---
+
+<section class="services" id="servicios">
+	<div class="services-inner">
+		<div class="services-grid">
+			<div class="services-visual reveal">
+				<div class="service-image-frame">
+					<img
+						src="https://cdn.pixabay.com/photo/2019/11/02/04/43/dentist-4595634_1280.jpg"
+						alt="Consultorio odontológico moderno con equipo especializado"
+						loading="lazy"
+					/>
+				</div>
+				<p class="image-caption">📍 Foto real de nuestro consultorio en Itagüí</p>
+			</div>
+
+			<div class="services-list-wrap reveal">
+				<span class="eyebrow">Nuestros servicios</span>
+				<h2>Todo lo que tu sonrisa necesita, en un solo lugar</h2>
+
+				<ul class="services-list">
+					{
+						services.map((s) => (
+							<li>
+								<div class="service-row">
+									<div class="service-info">
+										<h3>{s.name}</h3>
+										<p>{s.desc}</p>
+									</div>
+									<span class="service-price">{s.price}</span>
+								</div>
+							</li>
+						))
+					}
+				</ul>
+
+				<button type="button" class="btn-primary" data-calendly-url={calendlyUrl}>
+					Ver disponibilidad de citas
+				</button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.services {
+		padding: 96px 24px;
+		background: var(--color-teal);
+		color: var(--color-cream);
+		position: relative;
+	}
+
+	.services-inner {
+		max-width: 1160px;
+		margin: 0 auto;
+	}
+
+	.services-grid {
+		display: grid;
+		grid-template-columns: 0.85fr 1.15fr;
+		gap: 56px;
+		align-items: center;
+	}
+
+	.service-image-frame {
+		border-radius: 24px;
+		overflow: hidden;
+		aspect-ratio: 1 / 1;
+		box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.5);
+	}
+
+	.service-image-frame img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.service-image-frame:hover img {
+		transform: scale(1.06);
+	}
+
+	.image-caption {
+		margin-top: 12px;
+		font-size: 0.8rem;
+		color: rgba(242, 248, 253, 0.6);
+		text-align: center;
+	}
+
+	.eyebrow {
+		display: inline-block;
+		font-weight: 700;
+		font-size: 0.78rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-gold);
+		margin-bottom: 14px;
+	}
+
+	.services-list-wrap h2 {
+		font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+		margin-bottom: 32px;
+		max-width: 20ch;
+	}
+
+	.services-list {
+		list-style: none;
+		margin: 0 0 36px;
+		padding: 0;
+		border-top: 1px solid rgba(242, 248, 253, 0.15);
+	}
+
+	.services-list li {
+		border-bottom: 1px solid rgba(242, 248, 253, 0.15);
+	}
+
+	.service-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 18px 8px;
+		border-radius: 10px;
+		transition: background 0.3s ease, padding 0.3s ease;
+	}
+
+	.services-list li:hover .service-row {
+		background: rgba(242, 248, 253, 0.06);
+		padding-left: 14px;
+	}
+
+	.service-info h3 {
+		font-size: 1.05rem;
+		margin-bottom: 4px;
+	}
+
+	.service-info p {
+		font-size: 0.85rem;
+		color: rgba(242, 248, 253, 0.62);
+	}
+
+	.service-price {
+		font-weight: 700;
+		font-size: 0.9rem;
+		color: var(--color-gold);
+		white-space: nowrap;
+	}
+
+	.btn-primary {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		background: var(--color-terracotta);
+		color: var(--color-cream);
+		text-decoration: none;
+		border: none;
+		font-family: var(--font-body);
+		font-size: 0.98rem;
+		font-weight: 700;
+		padding: 16px 26px;
+		border-radius: 999px;
+		cursor: pointer;
+		transition: transform 0.2s ease, background 0.2s ease;
+	}
+
+	.btn-primary:hover {
+		background: var(--color-terracotta-dark);
+		transform: translateY(-2px);
+	}
+
+	@media (max-width: 900px) {
+		.services-grid {
+			grid-template-columns: 1fr;
+		}
+		.services-visual {
+			max-width: 340px;
+			margin: 0 auto;
+		}
+	}
+</style>
