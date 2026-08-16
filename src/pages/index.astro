@@ -8,6 +8,9 @@ import Testimonials from '../components/Testimonials.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Footer from '../components/Footer.astro';
 import CalendlyModal from '../components/CalendlyModal.astro';
+import { getCalendlyUrl } from '../lib/calendly';
+
+const calendlyUrl = getCalendlyUrl();
 ---
 
 <Layout>
@@ -21,7 +24,7 @@ import CalendlyModal from '../components/CalendlyModal.astro';
 	</main>
 	<Footer />
 
-	<a href="#contacto" class="mobile-cta">Agenda tu cita con 20% dcto.</a>
+	<button type="button" class="mobile-cta" data-calendly-url={calendlyUrl}>Agenda tu cita con 20% dcto.</button>
 
 	<CalendlyModal />
 </Layout>
@@ -41,6 +44,9 @@ import CalendlyModal from '../components/CalendlyModal.astro';
 			z-index: 60;
 			background: var(--color-terracotta);
 			color: white;
+			border: none;
+			font-family: var(--font-body);
+			cursor: pointer;
 			text-align: center;
 			text-decoration: none;
 			font-weight: 700;
